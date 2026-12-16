@@ -33,6 +33,7 @@ body {
   --accent-color: #7c68ad;
   --sidebar-width: 18vw;
   --page-gap: 16px;
+  --border-color2: rgba(230, 225, 240, 0.5);
 }
 
 /*--------types---------*/
@@ -169,7 +170,40 @@ footer {
   border: 3px solid rgba(230, 225, 240, 0.5);
 }
 
+#site_details {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: #161824;
+  border-radius: 10px;
+  margin: 0 1em;
+}
+
+#site_Details_Info {
+  width: min(
+    100%,
+    calc(100vw - (var(--sidebar-width) * 2) - 2em)
+  );
+  max-width: 65ch;
+  margin-inline: auto;
+  transform: translateX(calc(var(--sidebar-width) / -2));
+  text-align: center;
+  padding: 0.5em 2em;
+  border-radius: 10px;
+  margin-bottom: 2em;
+  margin-top: 1em;
+  border: 3px solid rgba(230, 225, 240, 0.5);
+}
+
 #last_events {
+  width: min(
+    100%,
+    calc(100vw - (var(--sidebar-width) * 2) - 2em)
+    
+  );
+  transform: translateX(calc(var(--sidebar-width) / -2));
+  max-width: 65ch;
+  margin-inline: auto;
   display: flex;
   flex-direction: column;
   text-align: center;
@@ -178,6 +212,7 @@ footer {
   background-color: var(--main-color);
   border-top: 3px solid var(--border-color);
   padding: 0.5em 1em;
+  
 }
 
 /*-------classes-------*/
@@ -316,7 +351,15 @@ a, a:visited {
 }
 
 hr {
-  display: none;
+  transform: translateX(calc(var(--sidebar-width) / -2));
+  width: min(
+    100%,
+    calc(100vw - (var(--sidebar-width) * 2) - 2em)
+    
+  );
+  margin-inline: auto;
+  border: 0;
+  border-top: 3px solid var(--border-color2);
 }
 
 button {
@@ -329,22 +372,22 @@ button {
 
 /*------mobile---------*/
 @media (max-width: 768px) {
-  
-  #aboutUs_Info {
+  #aboutUs_Info, #site_Details_Info {
     width: 100%;
     transform: none;
   }
 
   h1 {
-    font-size: 170%;
+    font-size: 150%;
   }
 
   h2 {
-    font-size: 150%;
+    font-size: 130%;
   }
 
   p {
     text-align: left;
+    font-size: 110%
   }
 
   header {
@@ -375,8 +418,8 @@ button {
     flex-direction: column;
   }
 
-  #aboutUs {
-    padding: 0.8em 1em;
+  #aboutUs, #site_details, hr {
+    padding: 0 1em;
   }
 
   #aboutUs_Info {
@@ -390,7 +433,7 @@ button {
     width: min(80vw, 20em);
     min-width: 0;
     height: 100%;
-    border-right: 3px solid var(--border-color);
+    border-right: 3px solid var(--border-color2);
     transform: translateX(-100%);
     opacity: 0;
     visibility: hidden;
@@ -408,7 +451,7 @@ button {
     content: "";
     position: absolute;
     inset: 0;
-    background-color: rgba(0, 0, 0, 0.55);
+    background-color: rgba(0, 0, 0, 0.70);
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.3s ease, visibility 0.3s ease;
