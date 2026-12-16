@@ -34,6 +34,7 @@ body {
   --sidebar-width: 18vw;
   --page-gap: 16px;
   --border-color2: rgba(230, 225, 240, 0.5);
+  --main-block-color: #161824;
 }
 
 /*--------types---------*/
@@ -150,7 +151,7 @@ footer {
   background-position: left bottom, right 16px bottom 33px;
   background-size: auto 350px, 750px auto;
   border-radius: 10px;
-  margin: 1em;
+  margin: 1em 1em 0.5em 1em;
 }
 
 #aboutUs_Info {
@@ -176,7 +177,7 @@ footer {
   flex-direction: column;
   background-color: #161824;
   border-radius: 10px;
-  margin: 0 1em;
+  margin: 0.5em 1em;
 }
 
 #site_Details_Info {
@@ -190,8 +191,7 @@ footer {
   text-align: center;
   padding: 0.5em 2em;
   border-radius: 10px;
-  margin-bottom: 2em;
-  margin-top: 1em;
+  margin: 1em auto;
   border: 3px solid rgba(230, 225, 240, 0.5);
 }
 
@@ -208,9 +208,7 @@ footer {
   flex-direction: column;
   text-align: center;
   width: 100%;
-  flex: 1;
   background-color: var(--main-color);
-  border-top: 3px solid var(--border-color);
   padding: 0.5em 1em;
   
 }
@@ -226,21 +224,31 @@ footer {
   position: relative;
 }
 
-.sidebar {
+
+.sidebar, .sidebar_Main {
   user-select: none;
   display: block;
   border-radius: 10px;
-  padding: 0.5em;
+  padding: 0.5em 0.5em 0 0.5em;
   margin: 0.5em;
   background-color: var(--main-color);
 }
+.sidebar_Main {
+  background-color: var(--main-block-color);
+}
 
-.sidebar-t {
+.sidebar-t, .sidebar-t_main {
   display: block;
   overflow-wrap: break-word;
   padding: 0.5em;
+  margin-bottom: 0.8em;
   border-bottom: 2px solid var(--border-color);
   background-color: #262230;
+}
+.sidebar-t_main {
+  background-image: url(../img/about_us_info.svg);
+  background-size: 100%;
+  border-color: var(--text-color);
 }
 
 .sidebar-t:hover {
@@ -355,11 +363,19 @@ hr {
   width: min(
     100%,
     calc(100vw - (var(--sidebar-width) * 2) - 2em)
-    
   );
+  max-width: 65ch;
   margin-inline: auto;
   border: 0;
   border-top: 3px solid var(--border-color2);
+  height: 12px;
+  background-color: var(--border-color2);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12'%3E%3Cpath d='M0 6 Q15 0 30 6 T60 6 T90 6 T120 6' fill='none' stroke='black' stroke-width='3'/%3E%3C/svg%3E")
+    repeat-x center;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12'%3E%3Cpath d='M0 6 Q15 0 30 6 T60 6 T90 6 T120 6' fill='none' stroke='black' stroke-width='3'/%3E%3C/svg%3E")
+    repeat-x center;
+  -webkit-mask-size: 60px 12px;
+  mask-size: 60px 12px;
 }
 
 button {
