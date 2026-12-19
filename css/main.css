@@ -195,22 +195,18 @@ footer {
   border: 3px solid rgba(230, 225, 240, 0.5);
 }
 
-#last_events {
+#last_events_main {
   width: min(
     100%,
     calc(100vw - (var(--sidebar-width) * 2) - 2em)
     
   );
   transform: translateX(calc(var(--sidebar-width) / -2));
-  max-width: 65ch;
   margin-inline: auto;
-  display: flex;
-  flex-direction: column;
+  display: grid;
   text-align: center;
-  width: 100%;
   background-color: var(--main-color);
   padding: 0.5em 1em;
-  
 }
 
 /*-------classes-------*/
@@ -305,6 +301,14 @@ footer {
   grid-column: 3;
   justify-self: end;
 }
+----news-----
+#last_events {
+  display: grid;
+  grid-template-columns: 4fr;
+}
+.newsBl {
+  display: inline-grid;
+}
 
 /*--------tags---------*/
 p {
@@ -370,9 +374,9 @@ hr {
   border-top: 3px solid var(--border-color2);
   height: 12px;
   background-color: var(--border-color2);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12'%3E%3Cpath d='M0 6 Q15 0 30 6 T60 6 T90 6 T120 6' fill='none' stroke='black' stroke-width='3'/%3E%3C/svg%3E")
+  -webkit-mask: url("../img/hr.svg")
     repeat-x center;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12'%3E%3Cpath d='M0 6 Q15 0 30 6 T60 6 T90 6 T120 6' fill='none' stroke='black' stroke-width='3'/%3E%3C/svg%3E")
+  mask: url("../img/hr.svg")
     repeat-x center;
   -webkit-mask-size: 60px 12px;
   mask-size: 60px 12px;
